@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Silver Melt Calculator</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary-color: #6366f1;
+    --primary-hover: #4f46e5;
+    --bg-color: #f9fafb;
+    --card-bg: #ffffff;
+    --border-color: #e5e7eb;
+    --result-bg: #e0f2fe;
+    --result-border: #bae6fd;
+    --transition-speed: 0.3s;
+  }
+
+  * {
+    box-sizing: border-box;
+    transition: all var(--transition-speed) ease-in-out;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1000px;
+    background: var(--card-bg);
+    padding: 35px 30px;
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    animation: fadeIn 0.6s ease forwards;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 35px 0 15px;
+    color: #111827;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 3px;
+    background: var(--primary-color);
+    transition: width 0.5s ease;
+  }
+
+  .section-title:hover::after {
+    width: 100%;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    max-width: 130px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+  input[type="number"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(99,102,241,0.2);
+    transform: scale(1.02);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    overflow-x: auto;
+  }
+
+  table th, table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  table th {
+    background: #f3f4f6;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  tr {
+    transition: background 0.3s ease;
+  }
+
+  tr:hover {
+    background: rgba(99,102,241,0.05);
+  }
+
+  button {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 6px 16px rgba(99,102,241,0.2);
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 10px 24px rgba(99,102,241,0.3);
+  }
+
+  .result-box {
+    background: var(--result-bg);
+    border: 1px solid var(--result-border);
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1e40af;
+    margin-top: 30px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.5s ease;
+  }
+
+  .result-box.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Animated counter */
+  .number {
+    display: inline-block;
+    min-width: 80px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    input[type="number"] { max-width: 100px; }
+    table th, table td { padding: 12px 8px; }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 25px 15px; }
+    h1 { font-size: 1.8rem; }
+    .section-title { font-size: 1.15rem; }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Silver Melt Calculator</h1>
+
+  <!-- Spot Price Input -->
+  <div class="section-title">Spot Price</div>
+  <label>Current Silver Price per Troy Ounce:</label>
+  <input type="number" id="spotPrice" step="0.01" placeholder="e.g., 25.40" />
+
+  <!-- Coin Inputs -->
+  <div class="section-title">Coins</div>
+
+  <table>
+    <tr>
+      <th>Coin</th>
+      <th>Silver %</th>
+      <th>Number of Coins</th>
+    </tr>
+
+    <tr><td>War Nickel</td><td>35%</td><td><input type="number" id="warNickel" value="0" /></td></tr>
+    <tr><td>Mercury Dime</td><td>90%</td><td><input type="number" id="mercuryDime" value="0" /></td></tr>
+    <tr><td>Roosevelt Dime</td><td>90%</td><td><input type="number" id="rooseveltDime" value="0" /></td></tr>
+    <tr><td>Standing Liberty Quarter</td><td>90%</td><td><input type="number" id="standingQuarter" value="0" /></td></tr>
+    <tr><td>Washington Quarter</td><td>90%</td><td><input type="number" id="washQuarter" value="0" /></td></tr>
+    <tr><td>Walking Liberty Half Dollar</td><td>90%</td><td><input type="number" id="walkingHalf" value="0" /></td></tr>
+    <tr><td>Franklin Half Dollar</td><td>90%</td><td><input type="number" id="franklinHalf" value="0" /></td></tr>
+    <tr><td>Kennedy Half Dollar (90%)</td><td>90%</td><td><input type="number" id="kennedy90" value="0" /></td></tr>
+    <tr><td>Kennedy Half Dollar (40%)</td><td>40%</td><td><input type="number" id="kennedy40" value="0" /></td></tr>
+    <tr><td>Morgan Silver Dollar</td><td>90%</td><td><input type="number" id="morganDollar" value="0" /></td></tr>
+    <tr><td>Peace Silver Dollar</td><td>90%</td><td><input type="number" id="peaceDollar" value="0" /></td></tr>
+    <tr><td>Eisenhower (40%)</td><td>40%</td><td><input type="number" id="eisenhower" value="0" /></td></tr>
+    <tr><td>American Silver Eagle</td><td>99.9%</td><td><input type="number" id="silverEagle" value="0" /></td></tr>
+  </table>
+
+  <!-- Result -->
+  <div class="result-box" id="resultBox">
+    Total Melt Value: $<span id="totalValue" class="number">0.00</span>
+  </div>
+
+</div>
+
+<script>
+const COIN_SILVER_CONTENT = {
+  warNickel: 0.05626,
+  mercuryDime: 0.07234,
+  rooseveltDime: 0.07234,
+  standingQuarter: 0.18084,
+  washQuarter: 0.18084,
+  walkingHalf: 0.36169,
+  franklinHalf: 0.36169,
+  kennedy90: 0.36169,
+  kennedy40: 0.14792,
+  morganDollar: 0.77344,
+  peaceDollar: 0.77344,
+  eisenhower: 0.3162,
+  silverEagle: 1.0
+};
+
+// Function to calculate melt value
+function calculateMeltValue() {
+  const spot = parseFloat(document.getElementById("spotPrice").value);
+  if (!spot || spot <= 0) { 
+    document.getElementById("resultBox").classList.remove("show");
+    return; 
+  }
+
+  let totalMelt = 0;
+  for (const coin in COIN_SILVER_CONTENT) {
+    const count = parseInt(document.getElementById(coin).value) || 0;
+    totalMelt += count * COIN_SILVER_CONTENT[coin] * spot;
+  }
+
+  const resultBox = document.getElementById("resultBox");
+  resultBox.classList.add("show");
+
+  // Animate the number counting
+  const display = document.getElementById("totalValue");
+  const end = totalMelt.toFixed(2);
+  const duration = 500; // shorter duration for instant feel
+  const startTime = performance.now();
+
+  function animateNumber(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    display.textContent = (progress * totalMelt).toFixed(2);
+    if (progress < 1) requestAnimationFrame(animateNumber);
+    else display.textContent = end;
+  }
+  requestAnimationFrame(animateNumber);
+}
+
+// Listen to changes on all inputs
+document.querySelectorAll("input[type=number]").forEach(input => {
+  input.addEventListener("input", calculateMeltValue);
+});
+</script>
+
+
+</body>
+</html>
